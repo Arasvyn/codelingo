@@ -1819,3 +1819,127 @@ input[type="range"] {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* --- TERİM SÖZLÜĞÜ --- */
+.glossary-field {
+  background: #0d1b2e;
+  border: 2px solid #264873;
+  border-radius: 14px;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 11px 14px;
+  color-scheme: dark;
+}
+
+input.glossary-field { width: 100%; }
+
+.glossary-field::placeholder { color: #94a3b8; }
+
+.glossary-field:focus-visible,
+.glossary-filter:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.glossary-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.glossary-filter {
+  background: transparent;
+  border: 2px solid #264873;
+  border-radius: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 12px;
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.glossary-filter:hover { border-color: #38bdf8; }
+
+.glossary-filter[aria-pressed="true"] {
+  background: #bae6fd;
+  border-color: #bae6fd;
+  color: #0c2a45;
+}
+
+.glossary-toolbar {
+  align-items: center;
+  color: #cbd5e1;
+  display: flex;
+  font-size: 13.5px;
+  font-weight: 700;
+  justify-content: space-between;
+}
+
+.glossary-toolbar select {
+  font-size: 13.5px;
+  margin-left: 8px;
+  padding: 8px 10px;
+}
+
+.glossary-list {
+  background: rgba(20, 40, 66, 0.84);
+  border: 2px solid #264873;
+  border-radius: 20px;
+  list-style: none;
+  padding: 0 16px;
+}
+
+.glossary-item {
+  border-bottom: 1px solid #264873;
+  overflow-wrap: anywhere;
+  padding: 16px 0;
+}
+
+.glossary-item:last-child { border-bottom: none; }
+
+.glossary-term {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.glossary-meaning {
+  color: #7dd3fc;
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+.glossary-desc,
+.glossary-example {
+  color: #cbd5e1;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  margin-top: 8px;
+}
+
+.glossary-example {
+  font-style: italic;
+  margin-top: 4px;
+}
+
+.glossary-meta {
+  color: #94a3b8;
+  font-size: 12.5px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.glossary-empty {
+  color: #cbd5e1;
+  padding: 28px 0;
+  text-align: center;
+}
+
+.glossary-empty strong { font-size: 17px; }
+
+.glossary-empty p {
+  font-size: 14px;
+  margin: 6px 0 16px;
+}
