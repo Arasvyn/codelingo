@@ -1,1 +1,61 @@
-# codelingo
+# CodeLingo
+
+Bilişim İngilizcesini kısa dersler ve bir terim sözlüğüyle öğreten web uygulaması.
+
+## Amaç
+
+Bilişim öğrencilerinin derslerde, yazılımlarda ve belgelerde karşılaştığı İngilizce terimleri öğrenmesini kolaylaştırmak.
+
+## Problem
+
+Genel İngilizce uygulamaları *firewall*, *compiler* veya *primary key* gibi mesleki terimlere çok az yer verir. Terimleri listeden ezberlemek ise sıkıcıdır ve çabuk unutulur.
+
+## Çözüm
+
+CodeLingo terimleri ünitelere böler; dinleme, eşleştirme, boşluk doldurma ve görsel sorularıyla öğretir. Sözlük bölümünde terimler aranabilir, yönetim panelinden de sözlüğün içeriği güncellenebilir.
+
+## Kullanılan teknolojiler
+
+- HTML, CSS ve JavaScript (kütüphane kullanılmadı)
+- localStorage (sözlük kayıtları)
+- Web Audio ve Web Speech API (ses efektleri ve seslendirme)
+- Git ve GitHub
+
+## Özellikler
+
+**Ana site**
+- 5 ünite, 25 soru; XP ve can sistemi, yanlış analizi
+- Sözlükte terim, Türkçe karşılık ve açıklamaya göre arama
+- Kategoriye göre filtreleme
+- Varsayılan, A-Z ve Z-A sıralama
+
+**Yönetim paneli**
+- İstatistikler, son eklenen terimler ve kategori dağılımı
+- Terim ekleme, listeleme, arama, düzenleme ve silme
+- Zorunlu alan ve tekrar eden terim kontrolü, silmeden önce onay
+- Değişikliklerin ana sitedeki sözlüğe yansıması
+
+## Çalıştırma
+
+1. Projeyi indir: `git clone https://github.com/Arasvyn/codelingo.git`
+2. Klasörü Visual Studio Code ile aç.
+3. `index.html` dosyasına sağ tıkla ve **Open with Live Server** seçeneğine bas.
+4. Yönetim paneli için adresin sonunu `/admin.html` yap.
+
+Ana site ve panel aynı Live Server adresinden açılmalıdır. Kayıtlar tarayıcıda saklandığı için başka tarayıcı veya cihazlarda görünmez. Panelde giriş ekranı yoktur; proje ders amaçlıdır.
+
+## Dosya yapısı
+
+```
+codelingo/
+  index.html        Ana site
+  admin.html        Yönetim paneli
+  css/style.css     Ana site stilleri
+  css/admin.css     Panel stilleri
+  js/data.js        Ders ve sözlük verisi, kayıt fonksiyonları
+  js/app.js         Ana site kodu
+  js/admin.js       Panel kodu
+  sesler/           Ders ses dosyaları
+  CodeLingo.apk     Android sürümü (sözlük ve panel içermez)
+  ai_log.md         Yapay zekâ kullanım kaydı
+```
