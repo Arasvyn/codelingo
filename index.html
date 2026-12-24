@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo.png">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -43,7 +44,39 @@
         <div class="sections-feed" id="sections-feed"></div>
       </div>
 
-      <!-- SEKME 2: AYARLAR -->
+      <!-- SEKME 2: TERİM SÖZLÜĞÜ -->
+      <div id="tab-glossary" class="tab-content hidden" lang="tr">
+        <div class="settings-container">
+          <h2 class="settings-heading">Sözlük</h2>
+          <p class="settings-sub">Derslerde geçen bilişim terimleri ve Türkçe karşılıkları</p>
+
+          <input type="search" id="glossary-search" class="glossary-field" placeholder="Terim veya açıklama ara" aria-label="Terim veya açıklama ara" autocomplete="off">
+
+          <div id="glossary-categories" class="glossary-filters" role="group" aria-label="Kategoriye göre filtrele"></div>
+
+          <div class="glossary-toolbar">
+            <span id="glossary-count" role="status"></span>
+            <label>
+              Sırala
+              <select id="glossary-sort" class="glossary-field">
+                <option value="default">Varsayılan</option>
+                <option value="az">Alfabetik (A-Z)</option>
+                <option value="za">Alfabetik (Z-A)</option>
+              </select>
+            </label>
+          </div>
+
+          <ul id="glossary-list" class="glossary-list"></ul>
+
+          <div id="glossary-empty" class="glossary-empty hidden">
+            <strong>Sonuç bulunamadı</strong>
+            <p>Başka bir kelime dene ya da filtreleri temizle.</p>
+            <button type="button" class="mini-action-btn" onclick="clearGlossaryFilters()">Filtreleri temizle</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEKME 3: AYARLAR -->
       <div id="tab-settings" class="tab-content hidden">
         <div class="settings-container">
           <h2 class="settings-heading">Settings</h2>
@@ -118,6 +151,10 @@
         <button id="nav-game" class="nav-tab active" onclick="switchTab('game')">
           <span class="nav-icon">🎮</span>
           <span class="nav-label">Learn</span>
+        </button>
+        <button id="nav-glossary" class="nav-tab" onclick="switchTab('glossary')">
+          <span class="nav-icon">📖</span>
+          <span class="nav-label" lang="tr">Sözlük</span>
         </button>
         <button id="nav-settings" class="nav-tab" onclick="switchTab('settings')">
           <span class="nav-icon">⚙️</span>

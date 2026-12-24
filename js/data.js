@@ -349,3 +349,94 @@ const units = [
     ]
   }
 ];
+
+/* ------------------------------------------------------------------
+   TERİM SÖZLÜĞÜ
+   Ana site (app.js) ve yönetim paneli (admin.js) aynı veriyi kullanır.
+   Kayıtlar tarayıcının localStorage alanında saklanır.
+------------------------------------------------------------------- */
+
+const TERM_CATEGORIES = [
+  "Donanım",
+  "Yazılım",
+  "İnternet ve Güvenlik",
+  "Ağ ve Bulut",
+  "Programlama ve Veritabanı"
+];
+
+const TERM_LEVELS = ["Başlangıç", "Orta", "İleri"];
+
+const defaultTerms = [
+  { id: 1, term: "Optical Mouse", meaning: "Optik fare", description: "Hareketi dönen bir top yerine ışık sensörüyle algılayan fare.", category: "Donanım", level: "Başlangıç", example: "An optical mouse uses light to detect movement." },
+  { id: 2, term: "RAM Module", meaning: "RAM belleği", description: "Çalışan programların verisini geçici olarak tutan, ana karta takılan bellek.", category: "Donanım", level: "Başlangıç", example: "Adding a RAM module can make your computer faster." },
+  { id: 3, term: "Surge Protector", meaning: "Akım koruyucu", description: "Cihazları ani voltaj yükselmelerine karşı koruyan priz.", category: "Donanım", level: "Orta", example: "Plug your computer into a surge protector." },
+  { id: 4, term: "Flatbed Scanner", meaning: "Düz yataklı tarayıcı", description: "Basılı bir sayfayı dijital dosyaya çeviren cihaz.", category: "Donanım", level: "Orta", example: "Place the page face down on the flatbed scanner." },
+  { id: 5, term: "Mechanical Keyboard", meaning: "Mekanik klavye", description: "Her tuşunun altında ayrı bir fiziksel anahtar bulunan klavye.", category: "Donanım", level: "Başlangıç", example: "A mechanical keyboard has a separate switch under each key." },
+  { id: 6, term: "Recycle Bin", meaning: "Geri dönüşüm kutusu", description: "Silinen dosyaları, kutu boşaltılana kadar saklayan sistem klasörü.", category: "Yazılım", level: "Başlangıç", example: "You can restore the file from the Recycle Bin." },
+  { id: 7, term: "Compiler", meaning: "Derleyici", description: "Kaynak kodu makine diline çeviren program.", category: "Yazılım", level: "Orta", example: "The compiler reported two errors in my code." },
+  { id: 8, term: "Device Driver", meaning: "Aygıt sürücüsü", description: "Donanım ile işletim sisteminin haberleşmesini sağlayan yazılım.", category: "Yazılım", level: "Orta", example: "Update the device driver if the printer does not work." },
+  { id: 9, term: "Compress", meaning: "Sıkıştırmak", description: "Bir dosyanın boyutunu küçültmek.", category: "Yazılım", level: "Başlangıç", example: "Compress the folder before you email it." },
+  { id: 10, term: "Shortcut", meaning: "Kısayol", description: "Bir programı ya da dosyayı hızlıca açmaya yarayan simge.", category: "Yazılım", level: "Başlangıç", example: "Double-click the shortcut on the desktop." },
+  { id: 11, term: "Firewall", meaning: "Güvenlik duvarı", description: "Ağa gelen yetkisiz trafiği engelleyen güvenlik sistemi.", category: "İnternet ve Güvenlik", level: "Orta", example: "The firewall blocked an unauthorised connection." },
+  { id: 12, term: "Cookies", meaning: "Çerezler", description: "Sitelerin oturum ve tercih bilgilerini tarayıcıda sakladığı küçük dosyalar.", category: "İnternet ve Güvenlik", level: "Başlangıç", example: "This website uses cookies to remember your settings." },
+  { id: 13, term: "Phishing", meaning: "Oltalama saldırısı", description: "Sahte mesaj veya sitelerle kişisel bilgileri ele geçirme yöntemi.", category: "İnternet ve Güvenlik", level: "Orta", example: "That email from the bank was a phishing attempt." },
+  { id: 14, term: "Keystroke Logger", meaning: "Tuş kaydedici", description: "Klavyede basılan tuşları gizlice kaydeden zararlı yazılım.", category: "İnternet ve Güvenlik", level: "İleri", example: "A keystroke logger can steal your passwords." },
+  { id: 15, term: "Web Browser", meaning: "Web tarayıcısı", description: "Web sayfalarını açıp görüntülemeye yarayan program.", category: "İnternet ve Güvenlik", level: "Başlangıç", example: "Open the page in a different web browser." },
+  { id: 16, term: "DNS", meaning: "Alan adı sistemi", description: "Alan adlarını IP adreslerine çeviren servis.", category: "Ağ ve Bulut", level: "Orta", example: "DNS translates domain names into IP addresses." },
+  { id: 17, term: "VPN", meaning: "Sanal özel ağ", description: "İnternet üzerinde şifreli bir bağlantı tüneli kuran sistem.", category: "Ağ ve Bulut", level: "Orta", example: "Connect to the company network through a VPN." },
+  { id: 18, term: "Latency", meaning: "Gecikme", description: "Verinin gidip gelmesi sırasında geçen süre.", category: "Ağ ve Bulut", level: "İleri", example: "High latency makes online games hard to play." },
+  { id: 19, term: "Load Balancer", meaning: "Yük dengeleyici", description: "Gelen istekleri birden fazla sunucuya dağıtan bileşen.", category: "Ağ ve Bulut", level: "İleri", example: "The load balancer sends requests to three servers." },
+  { id: 20, term: "Subnet Mask", meaning: "Alt ağ maskesi", description: "Bir IP adresinin ağ ve cihaz bölümlerini ayıran değer.", category: "Ağ ve Bulut", level: "İleri", example: "Enter the IP address and the subnet mask." },
+  { id: 21, term: "Primary Key", meaning: "Birincil anahtar", description: "Tablodaki her satırı benzersiz tanımlayan ve boş olamayan alan.", category: "Programlama ve Veritabanı", level: "Orta", example: "Every table should have a primary key." },
+  { id: 22, term: "Foreign Key", meaning: "Yabancı anahtar", description: "Başka bir tablodaki birincil anahtara referans veren alan.", category: "Programlama ve Veritabanı", level: "İleri", example: "The foreign key links orders to customers." },
+  { id: 23, term: "API Endpoint", meaning: "API uç noktası", description: "Bir servisin istek kabul ettiği adres.", category: "Programlama ve Veritabanı", level: "İleri", example: "Send a request to this API endpoint." },
+  { id: 24, term: "Repository", meaning: "Kod deposu", description: "Kaynak kodun ve değişiklik geçmişinin saklandığı yer.", category: "Programlama ve Veritabanı", level: "Orta", example: "Clone the repository to your computer." },
+  { id: 25, term: "Debugger", meaning: "Hata ayıklayıcı", description: "Kodu adım adım çalıştırarak hatayı bulmaya yarayan araç.", category: "Programlama ve Veritabanı", level: "Orta", example: "Use the debugger to stop at this line." }
+];
+
+const TERMS_STORAGE_KEY = "codelingo.terms";
+
+// Kayıtlı veriyi okur. Kayıt yoksa veya bozuksa başlangıç terimlerini döndürür.
+// nextId ayrıca saklanır; böylece silinen bir kaydın ID'si tekrar kullanılmaz.
+function loadTermStore() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(TERMS_STORAGE_KEY));
+    if (saved && Array.isArray(saved.terms) && Number.isInteger(saved.nextId)) {
+      return saved;
+    }
+  } catch (e) {
+    console.warn("Kayıtlı terimler okunamadı, başlangıç terimleri kullanılıyor.", e);
+  }
+  return {
+    nextId: defaultTerms.length + 1,
+    terms: defaultTerms.map((t) => ({ ...t }))
+  };
+}
+
+// Kayıt başarılıysa true, tarayıcı izin vermezse false döndürür.
+function saveTermStore(store) {
+  try {
+    localStorage.setItem(TERMS_STORAGE_KEY, JSON.stringify(store));
+    return true;
+  } catch (e) {
+    console.error("Terimler kaydedilemedi.", e);
+    return false;
+  }
+}
+
+// "Güvenlik", "guvenlik" ve "GÜVENLİK" aramada aynı sonucu versin diye metni sadeleştirir.
+function normalizeText(text) {
+  return String(text)
+    .toLocaleLowerCase("tr")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/ı/g, "i");
+}
+
+function searchTerms(terms, query) {
+  const q = normalizeText(query.trim());
+  if (!q) return terms;
+  return terms.filter((t) =>
+    normalizeText(`${t.term} ${t.meaning} ${t.description}`).includes(q)
+  );
+}

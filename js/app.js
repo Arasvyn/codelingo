@@ -27,7 +27,7 @@ const appSettings = {
 function syncNavPill(tabName = activeTabName) {
   const nav = document.getElementById("bottom-nav");
   const pill = document.getElementById("nav-sliding-pill");
-  const targetBtn = document.getElementById(tabName === "settings" ? "nav-settings" : "nav-game");
+  const targetBtn = document.getElementById(`nav-${tabName}`);
 
   if (!nav || !pill || !targetBtn) return;
 
@@ -187,23 +187,14 @@ function resetProgress() {
 
 function switchTab(tabName) {
   activeTabName = tabName;
-  const tabGame = document.getElementById("tab-game");
-  const tabSettings = document.getElementById("tab-settings");
-  const navGame = document.getElementById("nav-game");
-  const navSettings = document.getElementById("nav-settings");
 
-  if (tabName === "game") {
-    tabGame.classList.remove("hidden");
-    tabSettings.classList.add("hidden");
-    navGame.classList.add("active");
-    navSettings.classList.remove("active");
-    renderSectionsMap();
-  } else {
-    tabGame.classList.add("hidden");
-    tabSettings.classList.remove("hidden");
-    navGame.classList.remove("active");
-    navSettings.classList.add("active");
-  }
+  ["game", "glossary", "settings"].forEach((name) => {
+    document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tabName);
+    document.getElementById(`nav-${name}`).classList.toggle("active", name === tabName);
+  });
+
+  if (tabName === "game") renderSectionsMap();
+  if (tabName === "glossary") renderGlossary();
 
   requestAnimationFrame(() => syncNavPill(tabName));
 }
@@ -1135,3 +1126,94 @@ function exitLesson() {
   document.getElementById("main-app-screen").classList.remove("hidden");
   switchTab("game");
 }
+/* --- SÖZLÜK: ARAMA, KATEGORİ FİLTRESİ VE SIRALAMA --- */
+const glossaryState = { query: "", category: "", sort: "default" };
+
+function renderGlossaryCategories() {
+  const box = document.getElementById("glossary-categories");
+  box.innerHTML = "";
+  ["", ...TERM_CATEGORIES].forEach((category) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "glossary-filter";
+    btn.textContent = category || "Tümü";
+    btn.setAttribute("aria-pressed", String(glossaryState.category === category));
+    btn.onclick = () => {
+      glossaryState.category = category;
+      [...box.children].forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      renderGlossary();
+    };
+    box.appendChild(btn);
+  });
+}
+
+function getVisibleTerms() {
+  let result = searchTerms(loadTermStore().terms, glossaryState.query);
+  if (glossaryState.category) {
+    result = result.filter((t) => t.category === glossaryState.category);
+  }
+  if (glossaryState.sort !== "default") {
+    const direction = glossaryState.sort === "az" ? 1 : -1;
+    result = [...result].sort((a, b) => direction * a.term.localeCompare(b.term, "tr"));
+  }
+  return result;
+}
+
+function renderGlossary() {
+  const list = document.getElementById("glossary-list");
+  const empty = document.getElementById("glossary-empty");
+  const terms = getVisibleTerms();
+
+  document.getElementById("glossary-count").textContent = `${terms.length} terim`;
+  list.innerHTML = "";
+  list.classList.toggle("hidden", terms.length === 0);
+  empty.classList.toggle("hidden", terms.length > 0);
+
+  // Kullanıcının girdiği metinler HTML olarak yorumlanmasın diye textContent kullanılır.
+  const addText = (parent, tag, className, text) => {
+    const el = document.createElement(tag);
+    el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  };
+
+  terms.forEach((t) => {
+    const item = document.createElement("li");
+    item.className = "glossary-item";
+    const title = addText(item, "h3", "glossary-term", t.term);
+    title.lang = "en";
+    addText(item, "p", "glossary-meaning", t.meaning);
+    addText(item, "p", "glossary-desc", t.description);
+    if (t.example) addText(item, "p", "glossary-example", t.example).lang = "en";
+    addText(item, "p", "glossary-meta", `${t.category} · ${t.level}`);
+    list.appendChild(item);
+  });
+}
+
+function clearGlossaryFilters() {
+  glossaryState.query = "";
+  glossaryState.category = "";
+  document.getElementById("glossary-search").value = "";
+  renderGlossaryCategories();
+  renderGlossary();
+  document.getElementById("glossary-search").focus();
+}
+
+document.getElementById("glossary-search").addEventListener("input", (e) => {
+  glossaryState.query = e.target.value;
+  renderGlossary();
+});
+
+document.getElementById("glossary-sort").addEventListener("change", (e) => {
+  glossaryState.sort = e.target.value;
+  renderGlossary();
+});
+
+// Yönetim paneli başka bir sekmede açıkken yapılan değişiklikler anında yansır.
+window.addEventListener("storage", (e) => {
+  if (e.key === TERMS_STORAGE_KEY || e.key === null) renderGlossary();
+});
+
+renderGlossaryCategories();
+renderGlossary();
