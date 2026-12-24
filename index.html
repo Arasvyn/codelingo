@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CodeLingo - Computing English</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- ORTAK SİYAH PERDE KATMANI (AÇILIŞ & BÖLÜM GEÇİŞLERİ) -->
+    <div id="intro-blackout" class="intro-blackout"></div>
+
+    <!-- 1. AÇILIŞ EKRANI -->
+    <section id="welcome-screen" class="welcome-screen">
+      <div class="mascot-box">
+        <div class="logo-wrapper">
+          <img src="logo.png" alt="CodeLingo Logo" class="app-logo">
+        </div>
+        <div class="speech-tag">Hi! Ready to level up your IT English?</div>
+      </div>
+      <h1 class="brand-title">CodeLingo</h1>
+      <p class="brand-desc">
+        Complete sections step by step, unlock new paths, and master Computing English.
+      </p>
+      <button class="duo-btn duo-btn-green" onclick="enterPathScreen()">GET STARTED</button>
+    </section>
+
+    <!-- 2. ANA UYGULAMA EKRANI (OYUN HARİTASI + AYARLAR SEKMELERİ) -->
+    <section id="main-app-screen" class="main-app-screen hidden">
+      <header class="top-stats-bar">
+        <div class="stat-pill streak">🔥 <span id="streak-count">1</span></div>
+        <div class="stat-pill xp">⚡ <span id="xp-count">0</span> XP</div>
+        <div class="stat-pill hearts">❤️ <span id="hearts-count">5</span></div>
+      </header>
+
+      <!-- SEKME 1: OYUN / ÖĞRENME YOLU -->
+      <div id="tab-game" class="tab-content">
+        <div class="sections-feed" id="sections-feed"></div>
+      </div>
+
+      <!-- SEKME 2: AYARLAR -->
+      <div id="tab-settings" class="tab-content hidden">
+        <div class="settings-container">
+          <h2 class="settings-heading">Settings</h2>
+          <p class="settings-sub">Customize your learning & audio experience</p>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <strong>Sound & Glitch Effects</strong>
+                <span>Button clicks, correct/wrong chimes</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-sfx" checked onchange="updateSettings()">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <strong>Glitch & Screen Shake</strong>
+                <span>Neon glitch & shake on wrong matches</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-glitch-feedback" checked onchange="updateSettings()">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <strong>Auto-Play Voice Clues</strong>
+                <span>Read character quotes automatically</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-autovoice" checked onchange="updateSettings()">
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="setting-row column-row">
+              <div class="setting-info">
+                <strong>Voice Speed: <span id="speed-label">1.0x</span></strong>
+                <span>Adjust English pronunciation speed</span>
+              </div>
+              <input type="range" id="voice-speed" min="0.7" max="1.3" step="0.1" value="1.0" oninput="updateSettings()">
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <div class="setting-row">
+              <div class="setting-info">
+                <strong>Refill Hearts</strong>
+                <span>Restore full 5 hearts immediately</span>
+              </div>
+              <button class="mini-action-btn" onclick="refillHearts()">REFILL ❤️</button>
+            </div>
+
+            <div class="setting-row">
+              <div class="setting-info">
+                <strong>Reset Progress</strong>
+                <span>Lock all units and reset XP to 0</span>
+              </div>
+              <button class="mini-action-btn danger-btn" onclick="resetProgress()">RESET</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALT GEZİNTİ ÇUBUĞU (KAYAN IŞIK ÇİZGİSİ & KAPSÜL) -->
+      <nav class="bottom-nav" id="bottom-nav">
+        <div id="nav-sliding-pill" class="nav-sliding-pill" aria-hidden="true"></div>
+        <button id="nav-game" class="nav-tab active" onclick="switchTab('game')">
+          <span class="nav-icon">🎮</span>
+          <span class="nav-label">Learn</span>
+        </button>
+        <button id="nav-settings" class="nav-tab" onclick="switchTab('settings')">
+          <span class="nav-icon">⚙️</span>
+          <span class="nav-label">Settings</span>
+        </button>
+      </nav>
+    </section>
+
+    <!-- 3. DERS / QUIZ EKRANI -->
+    <section id="lesson-screen" class="lesson-screen hidden">
+      <header class="lesson-header">
+        <button class="close-btn" onclick="exitLesson()">✕</button>
+        <div class="duo-progress-track">
+          <div class="duo-progress-fill" id="lesson-progress"></div>
+        </div>
+        <div class="lesson-hearts">❤️ <span id="lesson-hearts-count">5</span></div>
+      </header>
+
+      <main class="lesson-body">
+        <h3 class="prompt-title">Listen and identify the term</h3>
+
+        <div class="character-row">
+          <div class="avatar-circle" id="char-avatar"></div>
+          <div class="duo-bubble">
+            <button class="mini-speaker" id="speaker-btn" onclick="speakCurrentQuote()" title="Listen again">🔊</button>
+            <p id="quote-text" class="typing-text"></p>
+          </div>
+        </div>
+
+        <!-- METİNSİZ SES TANIMA KUTUSU -->
+        <div id="listen-only-box" class="listen-only-box hidden">
+          <button type="button" id="listen-big-btn" class="listen-big-btn" onclick="speakCurrentQuote()">
+            <span class="listen-wave-icon">🔊</span>
+            <span class="listen-btn-label">Tap to Play Audio</span>
+            <span class="listen-btn-sub">No text hint — choose from the options</span>
+          </button>
+        </div>
+
+        <div id="visual-question-box" class="visual-question-box hidden"></div>
+
+        <!-- BOŞLUK DOLDURMA ALANI -->
+        <div id="fill-blank-area" class="fill-blank-area hidden">
+          <div id="fill-sentence-box" class="fill-sentence-box"></div>
+          <div id="word-bank-container" class="word-bank-container"></div>
+        </div>
+
+        <!-- 4x4 TERİM - TANIM EŞLEŞTİRME ALANI -->
+        <div id="match-pairs-area" class="match-pairs-area hidden">
+          <div class="match-columns">
+            <div id="match-left-col" class="match-col"></div>
+            <div id="match-right-col" class="match-col"></div>
+          </div>
+          <div id="match-status-bar" class="match-status-bar">0 / 4 pairs matched</div>
+        </div>
+
+        <div id="options-container" class="duo-options"></div>
+      </main>
+
+      <footer class="lesson-footer" id="check-footer">
+        <button id="check-btn" class="duo-btn duo-btn-disabled" disabled onclick="submitAnswer()">
+          CHECK
+        </button>
+      </footer>
+
+      <div id="feedback-drawer" class="feedback-drawer hidden">
+        <div class="drawer-content">
+          <div class="drawer-top">
+            <div id="drawer-visual" class="drawer-svg"></div>
+            <div class="drawer-texts">
+              <h4 id="drawer-status">Great job!</h4>
+              <p id="drawer-term" class="drawer-term"></p>
+              <p id="drawer-tr" class="drawer-tr"></p>
+            </div>
+          </div>
+          <button id="continue-btn" class="duo-btn" onclick="nextStep()">CONTINUE</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. BÖLÜM TAMAMLAMA EKRANI (ADIM ADIM YANLIŞ ANALİZİ) -->
+    <section id="complete-screen" class="complete-screen hidden">
+      <div class="celebrate-icon">🎉</div>
+      <h2 class="complete-title" id="complete-unit-title">Unit Complete!</h2>
+      <p class="unlock-notice" id="unlock-notice">Next section path unlocked!</p>
+
+      <div class="reward-cards">
+        <div class="reward-box xp-box">
+          <span>TOTAL XP</span>
+          <strong id="earned-xp">+30 XP</strong>
+        </div>
+        <div class="reward-box acc-box">
+          <span>ACCURACY</span>
+          <strong id="accuracy-stat">100%</strong>
+        </div>
+      </div>
+
+      <!-- Adım Adım Yanlış Kartı Alanı -->
+      <div id="mistakes-review-box" class="mistakes-review-box"></div>
+
+      <!-- İleri / Geri / Haritaya Dön Butonları -->
+      <div id="complete-nav-controls" class="complete-nav-controls"></div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
