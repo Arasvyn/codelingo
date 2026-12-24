@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeLingo Yönetim Paneli</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo.png" alt="" width="40" height="40">
+      <div>
+        <strong>CodeLingo</strong>
+        <span>Yönetim paneli</span>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="Panel menüsü">
+      <a href="#dashboard" data-view="dashboard">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z"/></svg>
+        Genel bakış
+      </a>
+      <a href="#terms" data-view="terms">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        Terimler
+      </a>
+      <a href="#new" data-view="form">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Yeni terim
+      </a>
+    </nav>
+
+    <a class="back-link" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      Ana siteye dön
+    </a>
+  </aside>
+
+  <main>
+    <!-- GENEL BAKIŞ -->
+    <section id="view-dashboard" class="view" hidden>
+      <header class="view-header">
+        <h1>Genel bakış</h1>
+        <a class="btn btn-primary" href="#new">Yeni terim ekle</a>
+      </header>
+
+      <dl class="stats">
+        <div><dt>Toplam terim</dt><dd id="stat-total"></dd></div>
+        <div><dt>Kullanılan kategori</dt><dd id="stat-categories"></dd></div>
+        <div><dt>Ders ünitesi</dt><dd id="stat-units"></dd></div>
+        <div><dt>Ders sorusu</dt><dd id="stat-questions"></dd></div>
+      </dl>
+
+      <div class="dashboard-grid">
+        <section class="panel">
+          <div class="panel-title">
+            <h2>Son eklenen terimler</h2>
+            <a href="#terms">Tümünü gör</a>
+          </div>
+          <ul id="recent-list" class="recent-list"></ul>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><h2>Kategorilere göre terimler</h2></div>
+          <ul id="category-list" class="category-list"></ul>
+        </section>
+      </div>
+    </section>
+
+    <!-- TERİM TABLOSU -->
+    <section id="view-terms" class="view" hidden>
+      <header class="view-header">
+        <h1>Terimler</h1>
+        <a class="btn btn-primary" href="#new">Yeni terim ekle</a>
+      </header>
+
+      <div class="table-tools">
+        <input type="search" id="table-search" placeholder="Terim, açıklama veya ID ara" aria-label="Tabloda ara" autocomplete="off">
+        <span id="table-count" role="status"></span>
+      </div>
+
+      <div class="panel table-panel">
+        <table id="terms-table">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Terim</th>
+              <th scope="col">Açıklama</th>
+              <th scope="col">Kategori</th>
+              <th scope="col">Seviye</th>
+              <th scope="col">İşlemler</th>
+            </tr>
+          </thead>
+          <tbody id="terms-body"></tbody>
+        </table>
+        <p id="table-empty" class="empty" hidden></p>
+      </div>
+    </section>
+
+    <!-- EKLEME / DÜZENLEME FORMU -->
+    <section id="view-form" class="view" hidden>
+      <header class="view-header">
+        <h1 id="form-title">Yeni terim</h1>
+      </header>
+
+      <form id="term-form" class="panel" novalidate>
+        <p class="form-note">Yıldızlı (*) alanlar zorunludur.</p>
+
+        <div class="field">
+          <label for="f-term">İngilizce terim *</label>
+          <input id="f-term" name="term" maxlength="60" required autocomplete="off" aria-describedby="e-term">
+          <p class="error" id="e-term"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-meaning">Türkçe karşılığı *</label>
+          <input id="f-meaning" name="meaning" maxlength="80" required autocomplete="off" aria-describedby="e-meaning">
+          <p class="error" id="e-meaning"></p>
+        </div>
+
+        <div class="field wide">
+          <label for="f-description">Açıklama *</label>
+          <textarea id="f-description" name="description" rows="3" maxlength="300" required aria-describedby="e-description"></textarea>
+          <p class="error" id="e-description"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-category">Kategori *</label>
+          <select id="f-category" name="category" required aria-describedby="e-category"></select>
+          <p class="error" id="e-category"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-level">Seviye *</label>
+          <select id="f-level" name="level" required aria-describedby="e-level"></select>
+          <p class="error" id="e-level"></p>
+        </div>
+
+        <div class="field wide">
+          <label for="f-example">Örnek cümle (İngilizce)</label>
+          <input id="f-example" name="example" maxlength="200" autocomplete="off">
+        </div>
+
+        <div class="form-actions wide">
+          <button type="submit" class="btn btn-primary" id="form-submit">Terimi ekle</button>
+          <a class="btn" href="#terms">Vazgeç</a>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">Terim silinsin mi?</h2>
+    <p id="delete-text"></p>
+    <form method="dialog" class="form-actions">
+      <button class="btn" value="cancel" autofocus>Vazgeç</button>
+      <button class="btn btn-danger" value="delete">Terimi sil</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
