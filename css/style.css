@@ -2097,3 +2097,38 @@ input.glossary-field { width: 100%; }
   font-weight: 500;
   text-align: center;
 }
+
+/* --- YÖNETİM PANELİ BAĞLANTILARI --- */
+.admin-link {
+  color: #7dd3fc;
+  font-size: 14.5px;
+  font-weight: 700;
+  padding: 12px;
+  text-underline-offset: 4px;
+}
+
+.admin-link:focus-visible {
+  border-radius: 8px;
+  outline: 2px solid #38bdf8;
+}
+
+a.mini-action-btn {
+  flex: none;
+  text-decoration: none;
+}
+
+/* --- NETLIFY ROZETİ ---
+   Ücretsiz planda sağ alta eklenen rozet dar ekranda düğmeleri kapatıyor.
+   Rozet görünürken alttaki alanlar onun yüksekliği (64px) kadar uzatılır. */
+@media (max-width: 880px) {
+  body:has(#nl-badge-frame) .bottom-nav {
+    height: 138px;
+    padding-bottom: 72px;
+  }
+
+  body:has(#nl-badge-frame) .main-app-screen { padding-bottom: 148px; }
+
+  body:has(#nl-badge-frame) :is(.welcome-screen, .lesson-screen, .complete-screen, .feedback-drawer) {
+    padding-bottom: 84px;
+  }
+}
