@@ -2,6 +2,10 @@
 
 Bilişim İngilizcesini kısa dersler, bir terim sözlüğü ve LingoBot adlı yapay zekâ asistanıyla öğreten web uygulaması.
 
+**Canlı site:** https://codelingo-app-282.netlify.app
+
+![LingoBot sohbet ekranı](ekran-goruntuleri/lingobot.png)
+
 ## Amaç
 
 Bilişim öğrencilerinin derslerde, yazılımlarda ve belgelerde karşılaştığı İngilizce terimleri öğrenmesini kolaylaştırmak.
@@ -46,7 +50,7 @@ CodeLingo terimleri ünitelere böler; dinleme, eşleştirme, boşluk doldurma v
 1. Projeyi indir: `git clone https://github.com/Arasvyn/codelingo.git`
 2. Klasörü Visual Studio Code ile aç.
 3. `index.html` dosyasına sağ tıkla ve **Open with Live Server** seçeneğine bas.
-4. Yönetim paneli için adresin sonunu `/admin.html` yap.
+4. Yönetim paneline açılış ekranındaki **Yönetim paneli** bağlantısından veya Settings sekmesinden gir.
 
 LingoBot, Live Server ile çalışmaz; çünkü sunucu fonksiyonuna ihtiyaç duyar. Yayınlanan sitede kullanılabilir.
 
@@ -67,6 +71,7 @@ codelingo/
   netlify/functions/chat.mjs  LingoBot sunucu fonksiyonu
   netlify.toml      Netlify yayın ayarları
   sesler/           Ders ses dosyaları
+  ekran-goruntuleri/  LingoBot ekran görüntüsü
   CodeLingo.apk     Android sürümü (sözlük, LingoBot ve panel içermez)
   ai-log.md         Yapay zekâ kullanım kaydı
 ```

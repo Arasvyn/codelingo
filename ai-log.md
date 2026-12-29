@@ -44,6 +44,8 @@ Panel stilleri `css/admin.css` dosyasına eklendi.
 **Eklenen özellik:**
 Ana siteye LingoBot sekmesi eklendi. Öğrenci bir bilişim terimini sorabilir, örnek cümle isteyebilir veya alıştırma yapabilir. LingoBot Türkçe açıklar, örnek cümleleri İngilizce verir ve sitedeki sözlük terimlerini kullanır.
 
+Canlı site: https://codelingo-app-282.netlify.app
+
 **AI'a sorduğum soru:**
 Son ödevin metnini verip projeye yapay zekâ özelliği eklenmesini istedik.
 
