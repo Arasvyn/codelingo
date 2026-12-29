@@ -1,6 +1,6 @@
 # Yapay Zekâ Kullanım Kaydı
 
-Bu projede Claude Code kullanıldı. Aşağıdaki kayıtlar 24 Aralık 2026 tarihli çalışmaya aittir. Bu çalışmada eklenen kodun ve belgelerin ilk hâlini yapay zekâ yazdı.
+Bu projede Claude Code kullanıldı. İlk üç kayıt 24 Aralık 2026, son ödev kaydı 30 Aralık 2026 tarihli çalışmaya aittir. Bu çalışmalarda eklenen kodun ve belgelerin ilk hâlini yapay zekâ yazdı.
 
 ## Soru 1
 
@@ -34,3 +34,26 @@ Ana sitedeki renk ve yazı tipini kullanan, daha sade bir panel tasarımı hazı
 
 **Bu cevabı nasıl kullandım:**
 Panel stilleri `css/admin.css` dosyasına eklendi.
+
+## Son ödev: LingoBot yapay zekâ sohbeti
+
+**Kullanılan yapay zekâ araçları:**
+- Claude Code: özelliğin kodunu, testlerini ve belgelerini hazırlamak için kullanıldı.
+- Google Gemini (Flash-Lite): sitedeki LingoBot'un yanıtlarını üretir. Netlify AI Gateway üzerinden çağrılır.
+
+**Eklenen özellik:**
+Ana siteye LingoBot sekmesi eklendi. Öğrenci bir bilişim terimini sorabilir, örnek cümle isteyebilir veya alıştırma yapabilir. LingoBot Türkçe açıklar, örnek cümleleri İngilizce verir ve sitedeki sözlük terimlerini kullanır.
+
+**AI'a sorduğum soru:**
+Son ödevin metnini verip projeye yapay zekâ özelliği eklenmesini istedik.
+
+**Verdiği cevap:**
+Sohbet botu, yanlış cevap açıklama ve alıştırma üretici seçeneklerini sundu. GitHub Pages'in API anahtarını tek başına gizleyemeyeceğini belirtip Netlify fonksiyonu kullanmayı önerdi.
+
+**Bu cevabı nasıl kullandım:**
+Sohbet botu ve Netlify seçildi. Arayüz `js/chat.js`, sunucu tarafı `netlify/functions/chat.mjs` dosyasına yazıldı. Mesaj uzunluğu ve dakikalık istek sayısı sınırlandı.
+
+**Nasıl çalışıyor:**
+1. Mesaj, sohbet geçmişi ve sözlük terimleriyle birlikte `/api/chat` adresine gönderilir.
+2. Netlify fonksiyonu mesajı kontrol eder ve LingoBot'un kurallarıyla birlikte Gemini'ye iletir.
+3. Gelen yanıt sohbet ekranında gösterilir.
