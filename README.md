@@ -2,7 +2,7 @@
 
 Bilişim İngilizcesini kısa dersler, bir terim sözlüğü ve LingoBot adlı yapay zekâ asistanıyla öğreten web uygulaması.
 
-**Canlı site:** https://codelingo-app-282.netlify.app
+**Canlı site:** https://arasvyn.github.io/codelingo/
 
 ![LingoBot sohbet ekranı](ekran-goruntuleri/lingobot.png)
 
@@ -24,7 +24,8 @@ CodeLingo terimleri ünitelere böler; dinleme, eşleştirme, boşluk doldurma v
 - localStorage (sözlük kayıtları)
 - Web Audio ve Web Speech API (ses efektleri ve seslendirme)
 - Netlify Functions ve Netlify AI Gateway (LingoBot, Google Gemini modeli)
-- Git ve GitHub
+- Google Apps Script (GitHub Pages ile Netlify fonksiyonu arasındaki köprü)
+- Git, GitHub ve GitHub Pages
 
 ## Özellikler
 
@@ -69,6 +70,7 @@ codelingo/
   js/admin.js       Panel kodu
   js/chat.js        LingoBot arayüzü
   netlify/functions/chat.mjs  LingoBot sunucu fonksiyonu
+  apps-script/Code.gs  LingoBot'un Google Apps Script köprüsü
   netlify.toml      Netlify yayın ayarları
   sesler/           Ders ses dosyaları
   ekran-goruntuleri/  LingoBot ekran görüntüsü

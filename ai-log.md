@@ -44,7 +44,7 @@ Panel stilleri `css/admin.css` dosyasına eklendi.
 **Eklenen özellik:**
 Ana siteye LingoBot sekmesi eklendi. Öğrenci bir bilişim terimini sorabilir, örnek cümle isteyebilir veya alıştırma yapabilir. LingoBot Türkçe açıklar, örnek cümleleri İngilizce verir ve sitedeki sözlük terimlerini kullanır.
 
-Canlı site: https://codelingo-app-282.netlify.app
+Canlı site: https://arasvyn.github.io/codelingo/
 
 **AI'a sorduğum soru:**
 Son ödevin metnini verip projeye yapay zekâ özelliği eklenmesini istedik.
@@ -56,6 +56,6 @@ Sohbet botu, yanlış cevap açıklama ve alıştırma üretici seçeneklerini s
 Sohbet botu ve Netlify seçildi. Arayüz `js/chat.js`, sunucu tarafı `netlify/functions/chat.mjs` dosyasına yazıldı. Mesaj uzunluğu ve dakikalık istek sayısı sınırlandı.
 
 **Nasıl çalışıyor:**
-1. Mesaj, sohbet geçmişi ve sözlük terimleriyle birlikte `/api/chat` adresine gönderilir.
-2. Netlify fonksiyonu mesajı kontrol eder ve LingoBot'un kurallarıyla birlikte Gemini'ye iletir.
+1. Mesaj, sohbet geçmişi ve sözlük terimleriyle birlikte Google Apps Script köprüsüne gönderilir. Bazı internet bağlantıları `netlify.app` adreslerini açamadığı için köprü kullanıldı.
+2. Köprü mesajı Netlify fonksiyonuna iletir. Fonksiyon mesajı kontrol eder ve LingoBot'un kurallarıyla birlikte Gemini'ye iletir.
 3. Gelen yanıt sohbet ekranında gösterilir.

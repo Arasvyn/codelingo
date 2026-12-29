@@ -2,7 +2,7 @@
    Yapay zekâ modelini Netlify fonksiyonu çağırır (netlify/functions/chat.mjs).
    GitHub Pages'teki site fonksiyona Google Apps Script köprüsüyle ulaşır (apps-script/Code.gs).
    Bu dosyada API anahtarı yoktur. */
-const CHAT_PROXY_URL = "";
+const CHAT_PROXY_URL = "https://script.google.com/macros/s/AKfycbxrhnPqgpQ6l240j4x1cbOJbPef4od5zVKBsNjtM68cTXKeFWhs8mUe0E8kutus9SXscw/exec";
 const CHAT_URL = location.hostname.endsWith(".github.io") ? CHAT_PROXY_URL : "/api/chat";
 const CHAT_HISTORY_LIMIT = 10;
 
