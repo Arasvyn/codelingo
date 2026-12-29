@@ -21,7 +21,8 @@ function appendFormattedText(parent, text) {
       strong.textContent = part;
       parent.appendChild(strong);
     } else {
-      parent.append(part);
+      // Tek yıldızlı italik işaretleri gösterilmez.
+      parent.append(part.replace(/\*([^*\n]+)\*/g, "$1"));
     }
   });
 }
