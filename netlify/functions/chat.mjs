@@ -76,7 +76,10 @@ async function askModel(model, body) {
 
 export default async (request) => {
   // Başka sitelerin bu adresi kullanıp krediyi harcamasını zorlaştırır.
-  if (request.headers.get("origin") !== new URL(request.url).origin) {
+  // GitHub Pages'teki site, Google Apps Script köprüsü (apps-script/Code.gs) üzerinden gelir.
+  const sameSite = request.headers.get("origin") === new URL(request.url).origin;
+  const viaProxy = request.headers.get("x-lingobot-proxy") === "apps-script";
+  if (!sameSite && !viaProxy) {
     return reply(403, { error: "forbidden" });
   }
 

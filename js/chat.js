@@ -1,6 +1,9 @@
 /* --- LINGOBOT: YAPAY ZEKÂ SOHBETİ ---
-   Mesajlar /api/chat adresindeki Netlify fonksiyonuna gider (netlify/functions/chat.mjs).
-   Yapay zekâ modelini fonksiyon çağırır, bu dosyada API anahtarı yoktur. */
+   Yapay zekâ modelini Netlify fonksiyonu çağırır (netlify/functions/chat.mjs).
+   GitHub Pages'teki site fonksiyona Google Apps Script köprüsüyle ulaşır (apps-script/Code.gs).
+   Bu dosyada API anahtarı yoktur. */
+const CHAT_PROXY_URL = "";
+const CHAT_URL = location.hostname.endsWith(".github.io") ? CHAT_PROXY_URL : "/api/chat";
 const CHAT_HISTORY_LIMIT = 10;
 
 const chatMessages = [];
@@ -74,17 +77,22 @@ function chatErrorText(status) {
 
 async function requestBotReply() {
   // Geçmiş her zaman bir kullanıcı mesajıyla başlar, bu yüzden sınır çift sayıdır.
-  const response = await fetch("/api/chat", {
+  // text/plain, Apps Script'in desteklemediği CORS ön isteğini önler.
+  const response = await fetch(CHAT_URL, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify({
       messages: chatMessages.slice(-(CHAT_HISTORY_LIMIT + 1)),
       terms: loadTermStore().terms.map(({ term, meaning }) => ({ term, meaning }))
     }),
     signal: AbortSignal.timeout(30000)
   });
-  if (!response.ok) throw Object.assign(new Error("Sohbet isteği başarısız"), { status: response.status });
-  return (await response.json()).reply;
+  const data = response.ok ? await response.json() : {};
+  if (!data.reply) {
+    // Apps Script durum kodunu yanıtın içinde gönderir.
+    throw Object.assign(new Error("Sohbet isteği başarısız"), { status: data.status || response.status });
+  }
+  return data.reply;
 }
 
 async function sendChatMessage(text) {
