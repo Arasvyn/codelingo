@@ -188,7 +188,7 @@ function resetProgress() {
 function switchTab(tabName) {
   activeTabName = tabName;
 
-  ["game", "glossary", "settings"].forEach((name) => {
+  ["game", "glossary", "chat", "settings"].forEach((name) => {
     document.getElementById(`tab-${name}`).classList.toggle("hidden", name !== tabName);
     document.getElementById(`nav-${name}`).classList.toggle("active", name === tabName);
   });

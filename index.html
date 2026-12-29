@@ -76,7 +76,34 @@
         </div>
       </div>
 
-      <!-- SEKME 3: AYARLAR -->
+      <!-- SEKME 3: LINGOBOT (YAPAY ZEKÂ SOHBETİ) -->
+      <div id="tab-chat" class="tab-content hidden" lang="tr">
+        <div class="chat-container">
+          <div class="chat-header">
+            <div id="chat-avatar" class="chat-avatar" aria-hidden="true"></div>
+            <div>
+              <h2 class="settings-heading">LingoBot</h2>
+              <p class="settings-sub">Bilişim İngilizcesi için yapay zekâ asistanı</p>
+            </div>
+          </div>
+
+          <div id="chat-log" class="chat-log" role="log" aria-label="LingoBot sohbeti" tabindex="0"></div>
+
+          <div id="chat-suggestions" class="glossary-filters" role="group" aria-label="Örnek sorular">
+            <button type="button" class="glossary-filter">Firewall ne demek?</button>
+            <button type="button" class="glossary-filter">Compiler ile debugger farkı ne?</button>
+            <button type="button" class="glossary-filter">Sözlükten bana bir soru sor</button>
+          </div>
+
+          <form id="chat-form" class="chat-form">
+            <input type="text" id="chat-input" class="glossary-field" maxlength="500" placeholder="LingoBot'a sor" aria-label="LingoBot'a mesaj yaz" autocomplete="off" required>
+            <button type="submit" id="chat-send" class="chat-send">Gönder</button>
+          </form>
+          <p class="chat-note">Yanıtları yapay zekâ üretir, hatalı olabilir. Kişisel bilgi yazma.</p>
+        </div>
+      </div>
+
+      <!-- SEKME 4: AYARLAR -->
       <div id="tab-settings" class="tab-content hidden">
         <div class="settings-container">
           <h2 class="settings-heading">Settings</h2>
@@ -155,6 +182,10 @@
         <button id="nav-glossary" class="nav-tab" onclick="switchTab('glossary')">
           <span class="nav-icon">📖</span>
           <span class="nav-label" lang="tr">Sözlük</span>
+        </button>
+        <button id="nav-chat" class="nav-tab" onclick="switchTab('chat')">
+          <span class="nav-icon">🤖</span>
+          <span class="nav-label">LingoBot</span>
         </button>
         <button id="nav-settings" class="nav-tab" onclick="switchTab('settings')">
           <span class="nav-icon">⚙️</span>
@@ -262,5 +293,6 @@
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/chat.js"></script>
 </body>
 </html>
